@@ -18,7 +18,7 @@ app.use(cors({
     'http://localhost:5174',
     'https://payvault-api-r02m.onrender.com/', // replace with your actual Vercel URL
   ],
-  credentials: true,
+  credentials: true,  
 }));
 
 app.use(express.json());

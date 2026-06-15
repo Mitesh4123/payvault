@@ -13,7 +13,11 @@ const otpRoutes = require('./routes/otp.routes');
 const app = express();
 
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:5174'],
+  origin: [
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'https://payvault-api-r02m.onrender.com/', // replace with your actual Vercel URL
+  ],
   credentials: true,
 }));
 

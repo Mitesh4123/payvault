@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./config/swagger');
 const { generalLimiter } = require('./middleware/rateLimiter');
@@ -10,6 +11,11 @@ const transactionRoutes = require('./routes/transaction.routes');
 const otpRoutes = require('./routes/otp.routes');
 
 const app = express();
+
+app.use(cors({
+  origin: ['http://localhost:5173', 'http://localhost:5174'],
+  credentials: true,
+}));
 
 app.use(express.json());
 app.use(generalLimiter);

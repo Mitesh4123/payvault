@@ -3,7 +3,8 @@
 A production-ready backend API simulating a digital wallet system with peer-to-peer transfers, OTP verification, and JWT authentication.
 
 🔗 **Live API:** https://payvault-api-r02m.onrender.com  
-📄 **Swagger Docs:** https://payvault-api-r02m.onrender.com/api-docs
+📄 **Swagger Docs:** https://payvault-api-r02m.onrender.com/api-docs  
+🖥️ **Frontend (React UI):** https://github.com/Mitesh4123/payvault-ui · https://payvault-ui.vercel.app
 
 ---
 

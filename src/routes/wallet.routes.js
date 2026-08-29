@@ -1,6 +1,6 @@
 const express = require('express');
 const { query } = require('express-validator');
-const { getBalance, getTransactions } = require('../controllers/wallet.controller');
+const { getBalance, getTransactions, getSummary } = require('../controllers/wallet.controller');
 const { protect } = require('../middleware/auth.middleware');
 const { validate } = require('../middleware/validate.middleware');
 
@@ -10,24 +10,39 @@ const router = express.Router();
  * @swagger
  * tags:
  *   name: Wallet
- *   description: Wallet balance and transaction history
+ *   description: Wallet balance, summary, and transaction history
  */
 
 /**
  * @swagger
  * /api/wallet/balance:
  *   get:
- *     summary: Get wallet balance
+ *     summary: Get current wallet balance
  *     tags: [Wallet]
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: Wallet details returned
+ *         description: Wallet balance returned
  *       401:
  *         description: Unauthorized
  */
 router.get('/balance', protect, getBalance);
+
+/**
+ * @swagger
+ * /api/wallet/summary:
+ *   get:
+ *     summary: Get aggregated wallet statistics
+ *     description: Returns total deposited, withdrawn, sent, received, and net flow
+ *     tags: [Wallet]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Wallet summary returned
+ */
+router.get('/summary', protect, getSummary);
 
 /**
  * @swagger
